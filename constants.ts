@@ -21,6 +21,26 @@ export const INITIAL_PLAYER = {
   }
 };
 
+export const RANDOM_DAILY_STORIES = [
+  "球场临时被征用，说是要办‘社区运动会’，你在球场门口看着一群大爷大妈在练太极，陷入了沉思。",
+  "球搭子一边热身一边说：‘我今天随便打打。’结果第一个球就跳起来扣杀，差点把你送走。",
+  "新换的球拍第一天上场，你全程都在适应它，而不是打球。你觉得这几千块钱可能买了个‘磨合期’。",
+  "隔壁场热身随便抡两下，看起来都比你认真准备一个月还稳。你默默把帽子压低了点。",
+  "球友突然开始点评你的动作，语气像在给你免费上私教，但他的反手明明比你还抽象。",
+  "发球状态极好的一天，但没人录像，你甚至开始怀疑自己刚才是不是出现了幻觉。",
+  "刚开始打球就发现球鞋有点滑，你决定相信‘问题不大’，结果每次急停都像是在跳滑步舞。",
+  "模仿职业球员发球动作，结果第二拍就想改回原来的，因为你的腰开始发出异响。",
+  "和老对手再次交手，对方明显没练，但你还是输了。这种挫败感比断线还难受。",
+  "比赛前一晚刷了一小时技术视频，越看越觉得自己是个天才，结果第二天上场发现自己是个‘废柴’。",
+  "刚拉好的线手感太好，你开始不敢用力打，生怕把这完美的磅数给‘震’没了。",
+  "热身时感觉身体状态爆棚，你默默提高了对今天的预期，结果第一局就送出了四个双误。",
+  "被路人问：‘你们这是在比赛吗？’那一刻你挺直了腰，尽管你刚才只是在捡球。",
+  "一场球下来，数据都很好，唯独记不住赢了还是输了，只记得那瓶冰镇可乐真好喝。",
+  "连续几天都没碰球，你开始怀疑自己是不是已经退役，甚至想去闲鱼挂掉所有装备。",
+  "今天打球的人都很友善，没人急着赢，也没人急着走。你觉得网球还是很有魅力的。",
+  "收拍离场时，你突然觉得——也许这项运动会陪你很久，哪怕你这辈子都打不到4.0。"
+];
+
 export const ACTIONS: Action[] = [
   {
     id: 'coach',
@@ -28,7 +48,7 @@ export const ACTIONS: Action[] = [
     description: '挥金如土，教练夸你动作帅过费德勒。',
     cost: 800,
     healthImpact: -15,
-    statsGain: { forehand: 8, backhand: 8, footwork: 5, serve: 2 },
+    statsGain: { forehand: 8, backhand: 8, footwork: 5, serve: 2, volley: 6 },
     icon: ''
   },
   {
@@ -37,16 +57,16 @@ export const ACTIONS: Action[] = [
     description: '人挤人，主要是在听教练吹牛逼。',
     cost: 150,
     healthImpact: -10,
-    statsGain: { forehand: 2, backhand: 2, mentality: 5 },
+    statsGain: { forehand: 2, backhand: 2, mentality: 5, volley: 2 },
     icon: ''
   },
   {
     id: 'social',
     name: '快乐畅打',
-    description: '看看能不能遇到匹配的球搭子。',
+    description: '看看能不能遇到匹配的球搭子，通常会打很多双打。',
     cost: 50,
     healthImpact: -20,
-    statsGain: { mentality: 15, footwork: 3 },
+    statsGain: { mentality: 15, footwork: 3, volley: 5 },
     icon: ''
   },
   {
@@ -64,7 +84,7 @@ export const ACTIONS: Action[] = [
     description: '墙永远不会失误，但你会。',
     cost: 0,
     healthImpact: -15,
-    statsGain: { forehand: 5, backhand: 5, footwork: 2 },
+    statsGain: { forehand: 5, backhand: 5, footwork: 2, volley: 1 },
     icon: ''
   },
   {
@@ -73,7 +93,7 @@ export const ACTIONS: Action[] = [
     description: '机器无情，它只管喂球，你只管漏球。',
     cost: 100,
     healthImpact: -20,
-    statsGain: { forehand: 6, backhand: 6 },
+    statsGain: { forehand: 6, backhand: 6, volley: 3 },
     icon: ''
   },
   {
@@ -82,7 +102,7 @@ export const ACTIONS: Action[] = [
     description: '交了报名费，第一轮要是遇到高手就当是旅游了。',
     cost: 500,
     healthImpact: -40,
-    statsGain: { mentality: 20, forehand: 5, backhand: 5, serve: 5 },
+    statsGain: { mentality: 20, forehand: 5, backhand: 5, serve: 5, volley: 4 },
     icon: ''
   },
   {
@@ -91,7 +111,7 @@ export const ACTIONS: Action[] = [
     description: '今天练完，明天扶墙。可能会导致严重疲劳。',
     cost: 0,
     healthImpact: -40,
-    statsGain: { footwork: 15, health: -5 },
+    statsGain: { footwork: 15, volley: 5, health: -5 },
     icon: ''
   },
   {
@@ -118,7 +138,7 @@ export const ACTIONS: Action[] = [
     description: '按摩技师问你是不是搬砖的，肌肉这么硬。',
     cost: 400,
     healthImpact: 50,
-    statsGain: { mentality: 10, health: 30 },
+    statsGain: { mentality: 10, health: 30, footwork: 10 },
     icon: ''
   },
   {
@@ -127,7 +147,7 @@ export const ACTIONS: Action[] = [
     description: '喂球喂到怀疑人生，为了碎银几两。',
     cost: -200,
     healthImpact: -25,
-    statsGain: { mentality: -10, footwork: 5, forehand: 2, backhand: 2 },
+    statsGain: { mentality: -10, footwork: 5, forehand: 2, backhand: 2, volley: 3 },
     icon: ''
   },
   {
@@ -136,7 +156,7 @@ export const ACTIONS: Action[] = [
     description: '误人子弟还是桃李满天下？反正钱到手了。',
     cost: -400,
     healthImpact: -30,
-    statsGain: { mentality: -15, serve: 2 },
+    statsGain: { mentality: -15, serve: 2, volley: 2 },
     icon: ''
   }
 ];
@@ -167,9 +187,9 @@ export const HUMOR_FEEDBACK: Record<string, string[]> = {
 };
 
 export const TITLES = [
-  { min: 1.0, max: 2.0, title: "网球馆常驻拍照模特" },
-  { min: 2.5, max: 3.5, title: "业余圈知名‘由于’选手" },
-  { min: 4.0, max: 5.0, title: "地方俱乐部一哥/姐" },
-  { min: 5.5, max: 6.5, title: "省级网坛霸主" },
-  { min: 7.0, max: 7.0, title: "大满贯终结者" }
+  { min: 1.0, max: 2.0, title: "网球馆小菜鸡" },
+  { min: 2.5, max: 3.5, title: "娱乐拉球好搭子" },
+  { min: 4.0, max: 5.0, title: "业余比赛种子选手" },
+  { min: 5.5, max: 6.5, title: "专业童子功选手" },
+  { min: 7.0, max: 7.0, title: "职业网球大pro" }
 ];
