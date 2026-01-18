@@ -48,7 +48,7 @@ export const ACTIONS: Action[] = [
     description: '挥金如土，教练夸你动作帅过费德勒。',
     cost: 800,
     healthImpact: -15,
-    statsGain: { forehand: 12, backhand: 12, footwork: 8, serve: 6, volley: 10 },
+    statsGain: { forehand: 12, backhand: 5, footwork: 2, volley: 2 },
     icon: ''
   },
   {
@@ -66,7 +66,7 @@ export const ACTIONS: Action[] = [
     description: '看看能不能遇到匹配的球搭子，通常会打很多双打。',
     cost: 50,
     healthImpact: -20,
-    statsGain: { mentality: 15, footwork: 6, volley: 10 },
+    statsGain: { mentality: 15, footwork: 6, forehand: 4 },
     icon: ''
   },
   {
@@ -84,7 +84,7 @@ export const ACTIONS: Action[] = [
     description: '墙永远不会失误，但你会。',
     cost: 0,
     healthImpact: -15,
-    statsGain: { forehand: 8, backhand: 8, footwork: 4, volley: 3 },
+    statsGain: { forehand: 8, backhand: 3, footwork: 4},
     icon: ''
   },
   {
@@ -93,16 +93,16 @@ export const ACTIONS: Action[] = [
     description: '机器无情，它只管喂球，你只管漏球。',
     cost: 100,
     healthImpact: -20,
-    statsGain: { forehand: 10, backhand: 10, volley: 5 },
+    statsGain: { forehand: 10, backhand: 10},
     icon: ''
   },
   {
     id: 'tournament_sign',
     name: '参加比赛',
     description: '交了报名费，第一轮要是遇到高手就当是旅游了。',
-    cost: 500,
+    cost: 200,
     healthImpact: -40,
-    statsGain: { mentality: 28, forehand: 7, backhand: 7, serve: 7, volley: 7 },
+    statsGain: { mentality: 20, serve: 7, volley: 7 },
     icon: ''
   },
   {
@@ -135,7 +135,7 @@ export const ACTIONS: Action[] = [
   {
     id: 'spa',
     name: '深度保健',
-    description: '按摩技师问你是不是搬砖的，肌肉这么硬。',
+    description: '按摩师傅问你是不是搬砖的，肌肉这么硬。',
     cost: 400,
     healthImpact: 50,
     statsGain: { mentality: 15, health: 40, footwork: 6 },
@@ -147,7 +147,7 @@ export const ACTIONS: Action[] = [
     description: '喂球喂到怀疑人生，为了碎银几两。',
     cost: -200,
     healthImpact: -25,
-    statsGain: { mentality: -10, footwork: 10, forehand: 5, backhand: 5, volley: 6 },
+    statsGain: { mentality: -10, footwork: 10, forehand: 5},
     icon: ''
   },
   {
