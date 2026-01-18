@@ -53,7 +53,7 @@ export const ACTIONS: Action[] = [
   },
   {
     id: 'group',
-    name: '上个团课',
+    name: '团课',
     description: '人挤人，主要是在听教练吹牛逼。',
     cost: 150,
     healthImpact: -10,
@@ -109,7 +109,7 @@ export const ACTIONS: Action[] = [
     id: 'fitness',
     name: '体能地狱',
     description: '今天练完，明天扶墙。可能会导致严重疲劳。',
-    cost: 0,
+    cost: 50,
     healthImpact: -40,
     statsGain: { footwork: 25, health: -5 },
     icon: ''
@@ -187,11 +187,11 @@ export const HUMOR_FEEDBACK: Record<string, string[]> = {
 };
 
 export const TITLES = [
-  { min: 1.0, max: 1.9, title: "网球模特" },
+  { min: 1.0, max: 1.9, title: "网球小白" },
   { min: 2.0, max: 2.9, title: "入门菜鸟" },
   { min: 3.0, max: 3.9, title: "拉球搭子" },
   { min: 4.0, max: 4.9, title: "球馆常客" },
   { min: 5.0, max: 5.9, title: "俱乐部主力" },
   { min: 6.0, max: 6.9, title: "半职业选手" },
-  { min: 7.0, max: 7.0, title: "大满贯巨星" }
+  { min: 7.0, max: 7.0, title: "大满贯种子" }
 ];
