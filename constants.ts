@@ -48,7 +48,7 @@ export const ACTIONS: Action[] = [
     description: '挥金如土，教练夸你动作帅过费德勒。',
     cost: 800,
     healthImpact: -15,
-    statsGain: { forehand: 8, backhand: 8, footwork: 5, serve: 2, volley: 6 },
+    statsGain: { forehand: 12, backhand: 12, footwork: 8, serve: 6, volley: 10 },
     icon: ''
   },
   {
@@ -57,7 +57,7 @@ export const ACTIONS: Action[] = [
     description: '人挤人，主要是在听教练吹牛逼。',
     cost: 150,
     healthImpact: -10,
-    statsGain: { forehand: 2, backhand: 2, mentality: 5, volley: 2 },
+    statsGain: { forehand: 4, backhand: 4, mentality: 5, volley: 4 },
     icon: ''
   },
   {
@@ -66,7 +66,7 @@ export const ACTIONS: Action[] = [
     description: '看看能不能遇到匹配的球搭子，通常会打很多双打。',
     cost: 50,
     healthImpact: -20,
-    statsGain: { mentality: 15, footwork: 3, volley: 5 },
+    statsGain: { mentality: 15, footwork: 6, volley: 10 },
     icon: ''
   },
   {
@@ -75,7 +75,7 @@ export const ACTIONS: Action[] = [
     description: '一个人带一筐球，捡球的时间比发球长。',
     cost: 20,
     healthImpact: -25,
-    statsGain: { serve: 12, mentality: -5 },
+    statsGain: { serve: 18, mentality: -5 },
     icon: ''
   },
   {
@@ -84,7 +84,7 @@ export const ACTIONS: Action[] = [
     description: '墙永远不会失误，但你会。',
     cost: 0,
     healthImpact: -15,
-    statsGain: { forehand: 5, backhand: 5, footwork: 2, volley: 1 },
+    statsGain: { forehand: 8, backhand: 8, footwork: 4, volley: 3 },
     icon: ''
   },
   {
@@ -93,16 +93,16 @@ export const ACTIONS: Action[] = [
     description: '机器无情，它只管喂球，你只管漏球。',
     cost: 100,
     healthImpact: -20,
-    statsGain: { forehand: 6, backhand: 6, volley: 3 },
+    statsGain: { forehand: 10, backhand: 10, volley: 5 },
     icon: ''
   },
   {
     id: 'tournament_sign',
-    name: '试试报名比赛',
+    name: '参加比赛',
     description: '交了报名费，第一轮要是遇到高手就当是旅游了。',
     cost: 500,
     healthImpact: -40,
-    statsGain: { mentality: 20, forehand: 5, backhand: 5, serve: 5, volley: 4 },
+    statsGain: { mentality: 28, forehand: 7, backhand: 7, serve: 7, volley: 7 },
     icon: ''
   },
   {
@@ -111,7 +111,7 @@ export const ACTIONS: Action[] = [
     description: '今天练完，明天扶墙。可能会导致严重疲劳。',
     cost: 0,
     healthImpact: -40,
-    statsGain: { footwork: 15, volley: 5, health: -5 },
+    statsGain: { footwork: 25, health: -5 },
     icon: ''
   },
   {
@@ -120,7 +120,7 @@ export const ACTIONS: Action[] = [
     description: '脑子里已经是大满贯冠军，手上球拍还没拿稳。',
     cost: 0,
     healthImpact: 10,
-    statsGain: { mentality: 8 },
+    statsGain: { mentality: 15 },
     icon: ''
   },
   {
@@ -129,7 +129,7 @@ export const ACTIONS: Action[] = [
     description: '技术不够，装备来凑。心情极度舒畅。',
     cost: 2000,
     healthImpact: 0,
-    statsGain: { mentality: 25 },
+    statsGain: { mentality: 35 },
     icon: ''
   },
   {
@@ -138,7 +138,7 @@ export const ACTIONS: Action[] = [
     description: '按摩技师问你是不是搬砖的，肌肉这么硬。',
     cost: 400,
     healthImpact: 50,
-    statsGain: { mentality: 10, health: 30, footwork: 10 },
+    statsGain: { mentality: 15, health: 40, footwork: 6 },
     icon: ''
   },
   {
@@ -147,7 +147,7 @@ export const ACTIONS: Action[] = [
     description: '喂球喂到怀疑人生，为了碎银几两。',
     cost: -200,
     healthImpact: -25,
-    statsGain: { mentality: -10, footwork: 5, forehand: 2, backhand: 2, volley: 3 },
+    statsGain: { mentality: -10, footwork: 10, forehand: 5, backhand: 5, volley: 6 },
     icon: ''
   },
   {
@@ -156,7 +156,7 @@ export const ACTIONS: Action[] = [
     description: '误人子弟还是桃李满天下？反正钱到手了。',
     cost: -400,
     healthImpact: -30,
-    statsGain: { mentality: -15, serve: 2, volley: 2 },
+    statsGain: { mentality: -15, serve: 5, volley: 5 },
     icon: ''
   }
 ];
@@ -187,9 +187,11 @@ export const HUMOR_FEEDBACK: Record<string, string[]> = {
 };
 
 export const TITLES = [
-  { min: 1.0, max: 2.0, title: "网球馆小菜鸡" },
-  { min: 2.5, max: 3.5, title: "娱乐拉球好搭子" },
-  { min: 4.0, max: 5.0, title: "业余比赛种子选手" },
-  { min: 5.5, max: 6.5, title: "专业童子功选手" },
-  { min: 7.0, max: 7.0, title: "职业网球大pro" }
+  { min: 1.0, max: 1.9, title: "网球模特" },
+  { min: 2.0, max: 2.9, title: "入门菜鸟" },
+  { min: 3.0, max: 3.9, title: "拉球搭子" },
+  { min: 4.0, max: 4.9, title: "球馆常客" },
+  { min: 5.0, max: 5.9, title: "俱乐部主力" },
+  { min: 6.0, max: 6.9, title: "半职业选手" },
+  { min: 7.0, max: 7.0, title: "大满贯巨星" }
 ];
