@@ -1,6 +1,5 @@
 <div align="center">
 <img alt="GHBanner" src="https://sns-webpic-qc.xhscdn.com/202612141506/d59131a330f9358e02fc345f950a0e53/spectrum/1040g0k031rfodohc0m0040au2vq1jp23jjm77uo!nd_dft_wlteh_webp_3" />
- <img alt="GHBanner" src="https://sns-webpic-qc.xhscdn.com/202612141506/d59131a330f9358e02fc345f950a0e53/spectrum/1040g0k031rfodohc0m0040au2vq1jp23jjm77uo!nd_dft_wlteh_webp_3" />
 </div>
 
 
